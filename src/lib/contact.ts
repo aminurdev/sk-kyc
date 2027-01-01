@@ -1,0 +1,9 @@
+export const BRAND_NAME = "SK KYC";
+export const BRAND_TAGLINE = "Zeshan KYC Point";
+export const PERSON_NAME = "Sakib Zeshan";
+export const TELEGRAM_URL = "https://t.me/Shakibzeshan22";
+export const TELEGRAM_HANDLE = "@Shakibzeshan22";
+export const WHATSAPP_URL = "https://wa.me/8801932619428";
+export const PHONE_HREF = "tel:+8801932619428";
+export const PHONE_LABEL = "+880 1932-619428";
+export const PHONE_LOCAL = "01932619428";

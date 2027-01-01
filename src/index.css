@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  .dark {
+    /* Midnight Obsidian & Electric Cyan Fintech Palette (matched to Zeshan KYC Point logo) */
+    --background: 226 58% 5%;
+    --foreground: 210 40% 98%;
+
+    --surface: 224 48% 8%;
+    --surface-alt: 225 52% 6.5%;
+    --surface-elevated: 223 44% 11%;
+
+    --card: 224 46% 9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 224 46% 9%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Electric Cyan-Blue primary */
+    --primary: 199 95% 50%;
+    --primary-foreground: 226 58% 5%;
+
+    --secondary: 222 38% 14%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 223 36% 12%;
+    --muted-foreground: 215 20% 66%;
+
+    --accent: 217 91% 60%;
+    --accent-foreground: 210 40% 98%;
+
+    /* Verified Emerald */
+    --verified: 160 84% 45%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 30% 18%;
+    --input: 220 30% 18%;
+    --ring: 199 95% 50%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 225 50% 6%;
+    --sidebar-foreground: 210 40% 95%;
+    --sidebar-primary: 199 95% 50%;
+    --sidebar-primary-foreground: 226 58% 5%;
+    --sidebar-accent: 222 38% 14%;
+    --sidebar-accent-foreground: 210 40% 95%;
+    --sidebar-border: 220 30% 18%;
+    --sidebar-ring: 199 95% 50%;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+  @media (min-width: 768px) {
+    section[id] {
+      scroll-margin-top: 4.5rem;
+    }
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.35);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-mono text-[0.72rem] font-medium uppercase tracking-[0.16em];
+  }
+
+  .display {
+    @apply font-display font-bold tracking-[-0.03em] leading-[1.06] text-balance;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-sky-300 via-primary to-blue-500 bg-clip-text text-transparent;
+  }
+
+  .glass-card {
+    @apply rounded-2xl border border-white/[0.09] bg-card/85 backdrop-blur-md transition-all duration-300;
+  }
+
+  .glass-card-hover {
+    @apply glass-card hover:-translate-y-0.5 hover:border-primary/40 hover:bg-surface-elevated/90 hover:shadow-[0_12px_40px_-16px_rgba(14,165,233,0.35)];
+  }
+
+  .bg-grid-pattern {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Buttons: 48px tall minimum for comfortable tap targets */
+  .btn {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-xl px-5 text-[0.94rem] font-semibold
+      transition-all duration-200 active:translate-y-px;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-sky-400 via-primary to-blue-600 text-slate-950 shadow-[0_8px_28px_-8px_rgba(14,165,233,0.65)]
+      hover:brightness-110 hover:shadow-[0_10px_32px_-6px_rgba(14,165,233,0.8)];
+  }
+
+  .btn-secondary {
+    @apply border border-white/15 bg-white/[0.04] text-foreground backdrop-blur-sm
+      hover:border-primary/50 hover:bg-primary/10 hover:text-sky-200;
+  }
+
+  .btn-verified {
+    @apply bg-emerald-verified text-slate-950 shadow-[0_8px_24px_-8px_rgba(16,185,129,0.55)]
+      hover:brightness-110;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .pb-safe {
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.75; transform: scale(1.04); }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out both;
+}
+
+.animate-marquee {
+  animation: marquee 36s linear infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 6s ease-in-out infinite;
+}
+
+.animate-delay-100 { animation-delay: 0.08s; }
+.animate-delay-200 { animation-delay: 0.16s; }
+.animate-delay-300 { animation-delay: 0.24s; }
+.animate-delay-400 { animation-delay: 0.32s; }
+
+/* Scroll reveal (see components/Reveal.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-marquee,
+  .animate-pulse-slow { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
