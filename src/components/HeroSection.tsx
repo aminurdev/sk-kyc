@@ -44,7 +44,7 @@ const HeroSection = () => {
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-verified" />
             </span>
             <span className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.14em] text-sky-200">
-              {BRAND_NAME} · {BRAND_TAGLINE}
+              {BRAND_NAME} · KYC &amp; AML Support
             </span>
           </div>
 

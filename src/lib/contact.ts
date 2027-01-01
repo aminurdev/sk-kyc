@@ -1,4 +1,4 @@
-export const BRAND_NAME = "SK KYC";
+export const BRAND_NAME = "Zeshan KYC";
 export const BRAND_TAGLINE = "Zeshan KYC Point";
 export const PERSON_NAME = "Sakib Zeshan";
 export const TELEGRAM_URL = "https://t.me/Shakibzeshan22";

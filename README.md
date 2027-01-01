@@ -1,11 +1,11 @@
-# SK KYC — Sakib Zeshan
+# Zeshan KYC — Sakib Zeshan
 
-Official portfolio website for **SK KYC (Zeshan KYC Point)** by **Sakib Zeshan** — KYC & AML verification support across crypto exchanges, digital wallets, and fintech platforms.
+Official portfolio website for **Zeshan KYC** (`Zeshan KYC Point`) by **Sakib Zeshan** — KYC & AML verification support across crypto exchanges, digital wallets, and fintech platforms.
 
 ## Contact
 
 - **Specialist:** Sakib Zeshan
-- **Brand:** SK KYC (Zeshan KYC Point)
+- **Brand:** Zeshan KYC (Zeshan KYC Point)
 - **Telegram:** [@Shakibzeshan22](https://t.me/Shakibzeshan22)
 - **WhatsApp / Phone:** [+880 1932-619428](https://wa.me/8801932619428)
 

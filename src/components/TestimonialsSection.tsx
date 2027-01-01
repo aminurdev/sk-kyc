@@ -17,7 +17,7 @@ const testimonials = [
   {
     name: "David R.",
     platform: "Coinbase",
-    text: "Very knowledgeable about verification requirements across platforms. Will definitely work with SK KYC again.",
+    text: `Very knowledgeable about verification requirements across platforms. Will definitely work with ${BRAND_NAME} again.`,
   },
   {
     name: "Maria L.",

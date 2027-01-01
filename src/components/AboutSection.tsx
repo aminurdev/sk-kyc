@@ -55,7 +55,7 @@ const AboutSection = () => {
                     {PERSON_NAME}
                   </h3>
                   <p className="font-mono text-xs text-muted-foreground">
-                    Founder · {BRAND_NAME} ({BRAND_TAGLINE})
+                    Founder · {BRAND_NAME}
                   </p>
                 </div>
               </div>
