@@ -5,13 +5,28 @@ import { BRAND_NAME, PERSON_NAME, TELEGRAM_URL } from "@/lib/contact";
 
 const STORAGE_KEY = "sk_kyc_popup_dismissed";
 
+const DESKTOP_MEDIA_QUERY = "(min-width: 768px)";
+
 const VisitorPopup = () => {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    if (sessionStorage.getItem(STORAGE_KEY)) return;
-    const timer = setTimeout(() => setShow(true), 3500);
-    return () => clearTimeout(timer);
+    const mediaQuery = window.matchMedia(DESKTOP_MEDIA_QUERY);
+    if (!mediaQuery.matches || sessionStorage.getItem(STORAGE_KEY)) return;
+
+    const timer = setTimeout(() => {
+      if (mediaQuery.matches) setShow(true);
+    }, 3500);
+
+    const handleChange = (e: MediaQueryListEvent) => {
+      if (!e.matches) setShow(false);
+    };
+    mediaQuery.addEventListener("change", handleChange);
+
+    return () => {
+      clearTimeout(timer);
+      mediaQuery.removeEventListener("change", handleChange);
+    };
   }, []);
 
   const handleClose = () => {
@@ -25,7 +40,7 @@ const VisitorPopup = () => {
     <aside
       role="dialog"
       aria-label={`Message ${PERSON_NAME}`}
-      className="animate-fade-up fixed bottom-20 right-4 z-[60] w-[min(21rem,calc(100vw-2rem))] rounded-2xl border border-border bg-white/95 p-4 text-foreground shadow-[0_20px_50px_-15px_rgba(15,23,42,0.22)] backdrop-blur-xl md:bottom-6 md:right-6"
+      className="animate-fade-up fixed bottom-6 right-6 z-[60] hidden w-[21rem] rounded-2xl border border-border bg-white/95 p-4 text-foreground shadow-[0_20px_50px_-15px_rgba(15,23,42,0.22)] backdrop-blur-xl md:block"
     >
       <button
         onClick={handleClose}
