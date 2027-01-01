@@ -28,7 +28,7 @@ const features = [
 
 const AboutSection = () => {
   return (
-    <section id="about" className="relative py-20 md:py-28">
+    <section id="about" className="relative bg-background py-20 md:py-28">
       <div className="container">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* Specialist Profile Card */}
@@ -36,7 +36,7 @@ const AboutSection = () => {
             <div className="glass-card relative overflow-hidden p-6 sm:p-8">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-primary/15 blur-3xl"
+                className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-primary/[0.08] blur-3xl"
               />
 
               <div className="relative flex items-center gap-4">
@@ -44,10 +44,10 @@ const AboutSection = () => {
                   src={logo}
                   alt={`${PERSON_NAME} — ${BRAND_NAME}`}
                   loading="lazy"
-                  className="h-20 w-20 shrink-0 rounded-full border-2 border-primary/50 object-cover shadow-lg"
+                  className="h-20 w-20 shrink-0 rounded-full border-2 border-border object-cover shadow-md"
                 />
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-verified/15 px-2.5 py-0.5 font-mono text-[0.66rem] font-medium uppercase tracking-wider text-emerald-verified">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-verified/10 px-2.5 py-0.5 font-mono text-[0.66rem] font-semibold uppercase tracking-wider text-emerald-verified">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-verified" />
                     Verified Specialist
                   </span>
@@ -60,7 +60,7 @@ const AboutSection = () => {
                 </div>
               </div>
 
-              <dl className="mt-6 space-y-3 border-t border-white/10 pt-6 text-sm">
+              <dl className="mt-6 space-y-3 border-t border-border pt-6 text-sm">
                 <div className="flex items-center justify-between gap-4">
                   <dt className="text-muted-foreground">Brand</dt>
                   <dd className="font-mono font-medium text-foreground">{BRAND_NAME}</dd>
@@ -71,11 +71,11 @@ const AboutSection = () => {
                 </div>
                 <div className="flex items-center justify-between gap-4">
                   <dt className="text-muted-foreground">Telegram</dt>
-                  <dd className="font-mono text-primary">{TELEGRAM_HANDLE}</dd>
+                  <dd className="font-mono font-medium text-primary">{TELEGRAM_HANDLE}</dd>
                 </div>
                 <div className="flex items-center justify-between gap-4">
                   <dt className="text-muted-foreground">Avg. Turnaround</dt>
-                  <dd className="font-medium text-emerald-verified">24–48 Hours</dd>
+                  <dd className="font-semibold text-emerald-verified">24–48 Hours</dd>
                 </div>
               </dl>
 
@@ -91,9 +91,9 @@ const AboutSection = () => {
             </div>
           </Reveal>
 
-          {/* Bio + 2x2 Feature Bento Grid */}
+          {/* Bio + 2x2 Feature Grid */}
           <div className="lg:col-span-7">
-            <Reveal delay={60}>
+            <Reveal delay={40}>
               <p className="eyebrow text-primary">01 / About {BRAND_NAME}</p>
               <h2 className="display mt-3 text-[2rem] md:text-5xl">
                 Dedicated KYC &amp; AML verification specialist
@@ -115,9 +115,9 @@ const AboutSection = () => {
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {features.map((f, i) => (
-                <Reveal key={f.title} delay={100 + i * 50}>
+                <Reveal key={f.title} delay={i * 35}>
                   <div className="glass-card-hover flex h-full flex-col p-5">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/15 text-primary ring-1 ring-primary/25">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
                       <f.icon className="h-5 w-5" />
                     </div>
                     <h3 className="font-display mt-4 text-lg font-semibold tracking-tight text-foreground">

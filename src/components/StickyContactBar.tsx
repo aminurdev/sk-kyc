@@ -15,7 +15,7 @@ const StickyContactBar = () => {
 
   return (
     <div
-      className={`pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-background/90 px-4 pt-3 backdrop-blur-xl transition-transform duration-300 md:hidden ${
+      className={`pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-border bg-white/95 px-4 pt-3 shadow-[0_-8px_24px_-12px_rgba(15,23,42,0.12)] backdrop-blur-xl transition-transform duration-300 md:hidden ${
         show ? "translate-y-0" : "translate-y-full"
       }`}
       aria-hidden={!show}

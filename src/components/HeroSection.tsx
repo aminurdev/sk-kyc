@@ -23,34 +23,28 @@ const platforms = [
 
 const HeroSection = () => {
   return (
-    <section id="home" className="relative overflow-hidden">
-      {/* Subtle architectural grid + electric cyan radial glow */}
-      <div className="bg-grid-pattern pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_20%,#000_55%,transparent_100%)]" />
+    <section id="home" className="relative overflow-hidden bg-background">
+      {/* Subtle ambient light wash */}
       <div
         aria-hidden="true"
-        className="animate-pulse-slow pointer-events-none absolute -top-24 right-[-10%] h-[34rem] w-[34rem] rounded-full bg-primary/20 blur-[130px]"
+        className="pointer-events-none absolute -top-28 right-[-8%] h-[32rem] w-[32rem] rounded-full bg-primary/[0.07] blur-[110px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-[-12%] top-40 h-[26rem] w-[26rem] rounded-full bg-blue-600/15 blur-[120px]"
+        className="pointer-events-none absolute left-[-10%] top-44 h-[22rem] w-[22rem] rounded-full bg-accent/[0.06] blur-[100px]"
       />
 
       <div className="container relative grid gap-12 pb-14 pt-32 md:pb-20 md:pt-36 lg:grid-cols-12 lg:items-center lg:gap-12">
         <div className="lg:col-span-7">
-          {/* Live availability pill */}
-          <div className="animate-fade-up inline-flex items-center gap-2.5 rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1.5 backdrop-blur-sm">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-verified opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-verified" />
-            </span>
-            <span className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.14em] text-sky-200">
-              {BRAND_NAME} · KYC &amp; AML Support
-            </span>
-          </div>
+          {/* Clean editorial eyebrow */}
+          <p className="eyebrow animate-fade-up inline-flex items-center gap-2.5 text-primary">
+            <span className="h-px w-6 bg-primary" aria-hidden="true" />
+            {BRAND_NAME} · KYC &amp; AML Verification Support
+          </p>
 
-          <h1 className="display animate-fade-up animate-delay-100 mt-6 text-[2.5rem] sm:text-6xl lg:text-[4.25rem]">
+          <h1 className="display animate-fade-up animate-delay-100 mt-5 text-[2.5rem] sm:text-6xl lg:text-[4.25rem]">
             Seamless, private &amp; reliable{" "}
-            <span className="text-gradient">identity verification.</span>
+            <span className="text-primary">identity verification.</span>
           </h1>
 
           <p className="animate-fade-up animate-delay-200 mt-6 max-w-xl text-pretty text-[1.03rem] leading-relaxed text-muted-foreground md:text-lg">
@@ -80,7 +74,7 @@ const HeroSection = () => {
             </a>
           </div>
 
-          <ul className="animate-fade-up animate-delay-400 mt-8 flex flex-wrap gap-3 font-mono text-[0.76rem] text-slate-300">
+          <ul className="animate-fade-up animate-delay-400 mt-8 flex flex-wrap gap-3 font-mono text-[0.76rem] text-foreground/80">
             {[
               { icon: Lock, label: "Strict Privacy" },
               { icon: Zap, label: "24–48h Turnaround" },
@@ -88,7 +82,7 @@ const HeroSection = () => {
             ].map((item) => (
               <li
                 key={item.label}
-                className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5"
+                className="flex items-center gap-2 rounded-lg border border-border bg-surface-alt px-3 py-1.5"
               >
                 <item.icon className="h-3.5 w-3.5 text-primary" />
                 {item.label}
@@ -100,18 +94,18 @@ const HeroSection = () => {
         {/* Right emblem showcase */}
         <figure className="animate-fade-in animate-delay-200 lg:col-span-5">
           <div className="relative mx-auto flex max-w-[21rem] flex-col items-center sm:max-w-[24rem]">
-            {/* Outer ambient halo */}
+            {/* Soft botanical halo */}
             <div
               aria-hidden="true"
-              className="absolute inset-4 rounded-full bg-gradient-to-tr from-blue-600/35 via-primary/30 to-sky-300/20 blur-2xl"
+              className="absolute inset-4 rounded-full bg-primary/15 blur-2xl"
             />
-            {/* Dashed technical orbit ring */}
+            {/* Clean dashed orbit */}
             <div
               aria-hidden="true"
-              className="absolute -inset-3 rounded-full border border-dashed border-primary/25"
+              className="absolute -inset-3 rounded-full border border-dashed border-border"
             />
 
-            <div className="relative aspect-square w-full overflow-hidden rounded-full border-2 border-primary/45 bg-black p-1 shadow-[0_0_60px_-15px_rgba(14,165,233,0.55)]">
+            <div className="relative aspect-square w-full overflow-hidden rounded-full border-4 border-white bg-slate-950 p-1 shadow-[0_24px_60px_-20px_rgba(15,23,42,0.28)] ring-1 ring-border">
               <img
                 src={logo}
                 alt={`${BRAND_TAGLINE} — ${BRAND_NAME} by ${PERSON_NAME}`}
@@ -122,8 +116,8 @@ const HeroSection = () => {
             </div>
 
             {/* Floating status cards (desktop/tablet) */}
-            <div className="glass-card absolute -right-2 top-6 hidden items-center gap-2.5 rounded-xl border-primary/30 bg-surface/95 px-3.5 py-2.5 shadow-xl sm:flex">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-verified/15 text-emerald-verified">
+            <div className="absolute -right-2 top-6 hidden items-center gap-2.5 rounded-xl border border-border bg-white/95 px-3.5 py-2.5 shadow-[0_12px_32px_-12px_rgba(15,23,42,0.18)] backdrop-blur-md sm:flex">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-verified/10 text-emerald-verified">
                 <ShieldCheck className="h-4 w-4" />
               </span>
               <div className="leading-tight">
@@ -132,8 +126,8 @@ const HeroSection = () => {
               </div>
             </div>
 
-            <div className="glass-card absolute -left-2 bottom-6 hidden items-center gap-2.5 rounded-xl border-white/15 bg-surface/95 px-3.5 py-2.5 shadow-xl sm:flex">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 text-primary">
+            <div className="absolute -left-2 bottom-6 hidden items-center gap-2.5 rounded-xl border border-border bg-white/95 px-3.5 py-2.5 shadow-[0_12px_32px_-12px_rgba(15,23,42,0.18)] backdrop-blur-md sm:flex">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
                 <Zap className="h-4 w-4" />
               </span>
               <div className="leading-tight">
@@ -149,7 +143,7 @@ const HeroSection = () => {
         </figure>
       </div>
 
-      {/* Bento Stats Strip */}
+      {/* Stats Strip */}
       <div className="container relative">
         <dl className="grid gap-4 sm:grid-cols-3">
           {stats.map((stat) => (
@@ -157,11 +151,11 @@ const HeroSection = () => {
               key={stat.label}
               className="glass-card relative overflow-hidden p-5 md:p-6"
             >
-              <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-primary/70 to-transparent" />
+              <div className="absolute inset-x-0 top-0 h-[2px] bg-primary/75" />
               <dd className="font-display text-3xl font-bold tracking-tight text-foreground tabular-nums md:text-4xl">
                 {stat.value}
               </dd>
-              <dt className="mt-1.5 text-sm font-semibold text-sky-200">{stat.label}</dt>
+              <dt className="mt-1.5 text-sm font-semibold text-primary">{stat.label}</dt>
               <p className="mt-1 text-xs text-muted-foreground">{stat.sub}</p>
             </div>
           ))}
@@ -170,14 +164,14 @@ const HeroSection = () => {
 
       {/* Platform Marquee */}
       <div
-        className="mt-12 overflow-hidden border-y border-white/[0.08] bg-surface-alt/90 py-4"
+        className="mt-12 overflow-hidden border-y border-border bg-surface-alt py-4"
         aria-label="Platforms supported"
       >
-        <div className="animate-marquee flex w-max whitespace-nowrap font-mono text-[0.78rem] uppercase tracking-[0.18em] text-slate-300">
+        <div className="animate-marquee flex w-max whitespace-nowrap font-mono text-[0.78rem] font-medium uppercase tracking-[0.18em] text-muted-foreground">
           {[...platforms, ...platforms, ...platforms, ...platforms].map((p, i) => (
             <span key={i} className="flex items-center" aria-hidden={i >= platforms.length}>
               <span className="px-6 transition-colors hover:text-primary">{p}</span>
-              <span className="text-primary">◆</span>
+              <span className="text-primary/70">◆</span>
             </span>
           ))}
         </div>

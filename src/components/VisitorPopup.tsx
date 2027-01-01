@@ -25,12 +25,12 @@ const VisitorPopup = () => {
     <aside
       role="dialog"
       aria-label={`Message ${PERSON_NAME}`}
-      className="animate-fade-up fixed bottom-20 right-4 z-[60] w-[min(21rem,calc(100vw-2rem))] rounded-2xl border border-primary/30 bg-surface/95 p-4 text-foreground shadow-[0_20px_50px_-15px_rgba(0,0,0,0.85)] backdrop-blur-xl md:bottom-6 md:right-6"
+      className="animate-fade-up fixed bottom-20 right-4 z-[60] w-[min(21rem,calc(100vw-2rem))] rounded-2xl border border-border bg-white/95 p-4 text-foreground shadow-[0_20px_50px_-15px_rgba(15,23,42,0.22)] backdrop-blur-xl md:bottom-6 md:right-6"
     >
       <button
         onClick={handleClose}
         aria-label="Close"
-        className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-white/10 hover:text-foreground"
+        className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
       >
         <X className="h-4 w-4" />
       </button>
@@ -40,11 +40,11 @@ const VisitorPopup = () => {
           <img
             src={logo}
             alt={`${BRAND_NAME} logo`}
-            className="h-11 w-11 rounded-full border border-primary/50 object-cover"
+            className="h-11 w-11 rounded-full border border-border object-cover"
             width={44}
             height={44}
           />
-          <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-surface bg-emerald-verified" />
+          <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-verified" />
         </div>
         <div>
           <p className="font-display text-sm font-bold leading-tight">{PERSON_NAME}</p>

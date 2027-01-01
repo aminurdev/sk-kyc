@@ -4,13 +4,13 @@ import { BRAND_NAME, BRAND_TAGLINE, PERSON_NAME, TELEGRAM_URL, WHATSAPP_URL } fr
 
 const Footer = () => {
   return (
-    <footer className="border-t border-white/[0.08] bg-surface-alt pb-28 pt-10 text-muted-foreground md:pb-10">
+    <footer className="border-t border-border bg-surface-alt pb-28 pt-10 text-muted-foreground md:pb-10">
       <div className="container flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-3">
           <img
             src={logo}
             alt={`${BRAND_NAME} logo`}
-            className="h-9 w-9 rounded-full border border-primary/40 object-cover"
+            className="h-9 w-9 rounded-full border border-border object-cover"
             width={36}
             height={36}
           />
@@ -29,22 +29,22 @@ const Footer = () => {
             href={TELEGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-slate-300 transition-colors hover:text-primary"
+            className="inline-flex items-center gap-1.5 font-medium text-foreground/80 transition-colors hover:text-primary"
           >
             <Send className="h-3.5 w-3.5 text-primary" />
             Telegram
           </a>
-          <span className="text-white/20">•</span>
+          <span className="text-border">•</span>
           <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-slate-300 transition-colors hover:text-emerald-verified"
+            className="inline-flex items-center gap-1.5 font-medium text-foreground/80 transition-colors hover:text-emerald-verified"
           >
             <MessageCircle className="h-3.5 w-3.5 text-emerald-verified" />
             WhatsApp
           </a>
-          <span className="hidden text-white/20 sm:inline">•</span>
+          <span className="hidden text-border sm:inline">•</span>
           <p className="w-full text-xs text-muted-foreground sm:w-auto">
             © {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.
           </p>

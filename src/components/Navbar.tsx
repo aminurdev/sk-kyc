@@ -38,8 +38,11 @@ const Navbar = () => {
   }, []);
 
   useEffect(() => {
-    const el = mobileRef.current?.querySelector<HTMLElement>('[aria-current="true"]');
-    el?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    const container = mobileRef.current;
+    const el = container?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!container || !el) return;
+    const targetLeft = el.offsetLeft - container.clientWidth / 2 + el.clientWidth / 2;
+    container.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
   }, [active]);
 
   const isActive = (href: string) => active === href.slice(1);
@@ -48,13 +51,13 @@ const Navbar = () => {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "border-b border-white/10 bg-background/85 shadow-[0_10px_30px_-15px_rgba(0,0,0,0.75)] backdrop-blur-xl"
-          : "border-b border-white/[0.06] bg-background/65 backdrop-blur-md"
+          ? "border-b border-border bg-white/95 shadow-[0_8px_28px_-16px_rgba(15,23,42,0.14)] backdrop-blur-xl"
+          : "border-b border-border/70 bg-white/80 backdrop-blur-md"
       }`}
     >
       <div className="container flex h-16 items-center justify-between gap-4">
         <a href="#home" className="group flex items-center gap-3">
-          <div className="relative flex h-9 w-9 items-center justify-center rounded-full ring-2 ring-primary/50 transition-transform duration-200 group-hover:scale-105">
+          <div className="relative flex h-9 w-9 items-center justify-center rounded-full ring-2 ring-primary/25 transition-transform duration-200 group-hover:scale-105">
             <img
               src={logo}
               alt={`${BRAND_NAME} logo`}
@@ -75,7 +78,7 @@ const Navbar = () => {
 
         {/* Desktop floating pill nav */}
         <nav
-          className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1 md:flex"
+          className="hidden items-center gap-1 rounded-full border border-border bg-surface-alt/90 p-1 md:flex"
           aria-label="Primary"
         >
           {navLinks.map((link) => (
@@ -84,8 +87,8 @@ const Navbar = () => {
               href={link.href}
               className={`rounded-full px-4 py-1.5 text-sm font-medium transition-all ${
                 isActive(link.href)
-                  ? "bg-primary/15 text-primary shadow-[inset_0_0_0_1px_rgba(14,165,233,0.35)]"
-                  : "text-muted-foreground hover:bg-white/[0.05] hover:text-foreground"
+                  ? "bg-white font-semibold text-primary shadow-sm ring-1 ring-border/80"
+                  : "text-muted-foreground hover:bg-white/70 hover:text-foreground"
               }`}
               aria-current={isActive(link.href) ? "true" : undefined}
             >
@@ -101,7 +104,7 @@ const Navbar = () => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Message on WhatsApp"
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-muted-foreground transition-colors hover:border-emerald-verified/50 hover:bg-emerald-verified/10 hover:text-emerald-verified"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-white text-muted-foreground shadow-sm transition-colors hover:border-emerald-verified/40 hover:bg-emerald-verified/10 hover:text-emerald-verified"
           >
             <MessageCircle className="h-[1.1rem] w-[1.1rem]" />
           </a>
@@ -123,14 +126,14 @@ const Navbar = () => {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Message on Telegram"
-          className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-r from-sky-400 to-blue-600 text-slate-950 shadow-[0_6px_20px_-6px_rgba(14,165,233,0.75)] md:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-[0_6px_18px_-6px_rgba(11,122,87,0.5)] transition-colors hover:bg-[#086145] md:hidden"
         >
           <Send className="h-[1.05rem] w-[1.05rem] -translate-x-px translate-y-px" />
         </a>
       </div>
 
       {/* Mobile horizontal pill row */}
-      <nav aria-label="Mobile" className="border-t border-white/[0.06] md:hidden">
+      <nav aria-label="Mobile" className="border-t border-border/70 bg-white/90 md:hidden">
         <ul
           ref={mobileRef}
           className="container no-scrollbar flex h-9 items-center gap-2 overflow-x-auto whitespace-nowrap"
@@ -141,7 +144,7 @@ const Navbar = () => {
                 href={link.href}
                 className={`eyebrow inline-flex h-6 items-center rounded-full px-2.5 text-[0.65rem] transition-colors ${
                   isActive(link.href)
-                    ? "bg-primary/15 font-semibold text-primary"
+                    ? "bg-primary/10 font-semibold text-primary"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
                 aria-current={isActive(link.href) ? "true" : undefined}

@@ -50,7 +50,7 @@ const TestimonialsSection = () => {
   return (
     <section
       id="testimonials"
-      className="border-y border-white/[0.07] bg-surface-alt py-20 md:py-28"
+      className="border-y border-border bg-surface-alt py-20 md:py-28"
     >
       <div className="container">
         <Reveal className="max-w-2xl">
@@ -66,7 +66,7 @@ const TestimonialsSection = () => {
 
         {/* Spotlight Proof Card */}
         <Reveal className="mt-10 md:mt-14">
-          <figure className="relative overflow-hidden rounded-3xl border border-primary/25 bg-gradient-to-br from-surface-elevated via-surface to-background p-6 shadow-[0_24px_60px_-24px_rgba(14,165,233,0.3)] md:p-8">
+          <figure className="relative overflow-hidden rounded-3xl border border-border bg-white p-6 shadow-[0_20px_50px_-24px_rgba(15,23,42,0.14)] md:p-8">
             <div className="grid items-center gap-6 md:grid-cols-[auto_1fr] md:gap-10">
               <div className="relative mx-auto w-full max-w-[343px]">
                 <img
@@ -75,9 +75,9 @@ const TestimonialsSection = () => {
                   loading="lazy"
                   width={343}
                   height={160}
-                  className="w-full rounded-xl border border-white/15 shadow-2xl"
+                  className="w-full rounded-xl border border-border shadow-lg"
                 />
-                <span className="absolute -bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-verified/40 bg-background/95 px-3 py-1 font-mono text-[0.68rem] font-semibold uppercase tracking-wider text-emerald-verified shadow-lg">
+                <span className="absolute -bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-verified/30 bg-white px-3 py-1 font-mono text-[0.68rem] font-semibold uppercase tracking-wider text-emerald-verified shadow-md">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   Approved
                 </span>
@@ -115,20 +115,20 @@ const TestimonialsSection = () => {
               className="glass-card-hover flex w-[82%] shrink-0 snap-start flex-col justify-between p-5 sm:w-[60%] md:w-auto"
             >
               <div>
-                <div className="flex items-center gap-0.5 text-amber-400" aria-label="5 out of 5 stars">
+                <div className="flex items-center gap-0.5 text-amber-500" aria-label="5 out of 5 stars">
                   {Array.from({ length: 5 }).map((_, idx) => (
                     <Star key={idx} className="h-3.5 w-3.5 fill-current" />
                   ))}
                 </div>
                 <blockquote className="mt-3.5">
-                  <p className="text-pretty text-[0.95rem] leading-relaxed text-slate-200">
+                  <p className="text-pretty text-[0.95rem] leading-relaxed text-foreground/85">
                     &ldquo;{t.text}&rdquo;
                   </p>
                 </blockquote>
               </div>
-              <figcaption className="mt-5 flex items-center justify-between gap-2 border-t border-white/[0.08] pt-4">
+              <figcaption className="mt-5 flex items-center justify-between gap-2 border-t border-border pt-4">
                 <span className="text-sm font-semibold text-foreground">{t.name}</span>
-                <span className="rounded-full bg-primary/15 px-2.5 py-0.5 font-mono text-[0.68rem] font-medium text-primary">
+                <span className="rounded-full bg-primary/10 px-2.5 py-0.5 font-mono text-[0.68rem] font-semibold text-primary">
                   {t.platform}
                 </span>
               </figcaption>

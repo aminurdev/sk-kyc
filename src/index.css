@@ -5,55 +5,55 @@
 @tailwind utilities;
 
 @layer base {
-  :root,
-  .dark {
-    /* Midnight Obsidian & Electric Cyan Fintech Palette (matched to Zeshan KYC Point logo) */
-    --background: 226 58% 5%;
-    --foreground: 210 40% 98%;
+  :root {
+    /* Crisp White & Deep Forest Emerald Institutional Fintech Palette */
+    --background: 0 0% 100%;
+    --foreground: 215 28% 12%;
 
-    --surface: 224 48% 8%;
-    --surface-alt: 225 52% 6.5%;
-    --surface-elevated: 223 44% 11%;
+    --surface: 0 0% 100%;
+    --surface-alt: 156 20% 97.5%;
+    --surface-elevated: 156 24% 94.5%;
 
-    --card: 224 46% 9%;
-    --card-foreground: 210 40% 98%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 28% 12%;
 
-    --popover: 224 46% 9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 28% 12%;
 
-    /* Electric Cyan-Blue primary */
-    --primary: 199 95% 50%;
-    --primary-foreground: 226 58% 5%;
+    /* Deep Forest Emerald primary */
+    --primary: 161 84% 26%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 222 38% 14%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 215 28% 14%;
 
-    --muted: 223 36% 12%;
-    --muted-foreground: 215 20% 66%;
+    --muted: 210 18% 95%;
+    --muted-foreground: 215 16% 42%;
 
-    --accent: 217 91% 60%;
-    --accent-foreground: 210 40% 98%;
+    /* Rich Teal secondary accent */
+    --accent: 174 72% 31%;
+    --accent-foreground: 0 0% 100%;
 
-    /* Verified Emerald */
-    --verified: 160 84% 45%;
+    /* Verified Green */
+    --verified: 152 76% 32%;
 
-    --destructive: 0 72% 55%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 220 30% 18%;
-    --input: 220 30% 18%;
-    --ring: 199 95% 50%;
+    --border: 214 18% 89%;
+    --input: 214 18% 89%;
+    --ring: 161 84% 26%;
 
     --radius: 0.75rem;
 
-    --sidebar-background: 225 50% 6%;
-    --sidebar-foreground: 210 40% 95%;
-    --sidebar-primary: 199 95% 50%;
-    --sidebar-primary-foreground: 226 58% 5%;
-    --sidebar-accent: 222 38% 14%;
-    --sidebar-accent-foreground: 210 40% 95%;
-    --sidebar-border: 220 30% 18%;
-    --sidebar-ring: 199 95% 50%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 215 28% 14%;
+    --sidebar-primary: 161 84% 26%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 156 20% 96%;
+    --sidebar-accent-foreground: 215 28% 14%;
+    --sidebar-border: 214 18% 89%;
+    --sidebar-ring: 161 84% 26%;
   }
 }
 
@@ -61,7 +61,7 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   * {
@@ -83,8 +83,8 @@
   }
 
   ::selection {
-    background: hsl(var(--primary) / 0.35);
-    color: #fff;
+    background: hsl(var(--primary) / 0.16);
+    color: hsl(var(--foreground));
   }
 
   :focus-visible {
@@ -95,30 +95,23 @@
 
 @layer components {
   .eyebrow {
-    @apply font-mono text-[0.72rem] font-medium uppercase tracking-[0.16em];
+    @apply font-mono text-[0.72rem] font-semibold uppercase tracking-[0.15em];
   }
 
   .display {
-    @apply font-display font-bold tracking-[-0.03em] leading-[1.06] text-balance;
+    @apply font-display font-bold tracking-[-0.025em] leading-[1.08] text-balance text-foreground;
   }
 
   .text-gradient {
-    @apply bg-gradient-to-r from-sky-300 via-primary to-blue-500 bg-clip-text text-transparent;
+    @apply text-primary;
   }
 
   .glass-card {
-    @apply rounded-2xl border border-white/[0.09] bg-card/85 backdrop-blur-md transition-all duration-300;
+    @apply rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-14px_rgba(15,23,42,0.08)] transition-all duration-300;
   }
 
   .glass-card-hover {
-    @apply glass-card hover:-translate-y-0.5 hover:border-primary/40 hover:bg-surface-elevated/90 hover:shadow-[0_12px_40px_-16px_rgba(14,165,233,0.35)];
-  }
-
-  .bg-grid-pattern {
-    background-image:
-      linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-    background-size: 48px 48px;
+    @apply glass-card hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-[0_4px_12px_rgba(15,23,42,0.05),0_16px_36px_-14px_rgba(11,122,87,0.16)];
   }
 
   /* Buttons: 48px tall minimum for comfortable tap targets */
@@ -128,18 +121,18 @@
   }
 
   .btn-primary {
-    @apply bg-gradient-to-r from-sky-400 via-primary to-blue-600 text-slate-950 shadow-[0_8px_28px_-8px_rgba(14,165,233,0.65)]
-      hover:brightness-110 hover:shadow-[0_10px_32px_-6px_rgba(14,165,233,0.8)];
+    @apply bg-primary text-primary-foreground shadow-[0_8px_22px_-8px_rgba(11,122,87,0.48)]
+      hover:bg-[#086145] hover:shadow-[0_12px_28px_-8px_rgba(11,122,87,0.55)];
   }
 
   .btn-secondary {
-    @apply border border-white/15 bg-white/[0.04] text-foreground backdrop-blur-sm
-      hover:border-primary/50 hover:bg-primary/10 hover:text-sky-200;
+    @apply border border-border bg-white text-foreground shadow-[0_1px_2px_rgba(15,23,42,0.04)]
+      hover:border-primary/40 hover:bg-surface-alt hover:text-primary;
   }
 
   .btn-verified {
-    @apply bg-emerald-verified text-slate-950 shadow-[0_8px_24px_-8px_rgba(16,185,129,0.55)]
-      hover:brightness-110;
+    @apply bg-foreground text-white shadow-[0_8px_22px_-8px_rgba(15,23,42,0.35)]
+      hover:bg-primary hover:shadow-[0_10px_26px_-8px_rgba(11,122,87,0.45)];
   }
 }
 
@@ -164,7 +157,7 @@
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -184,39 +177,43 @@
 
 @keyframes pulse-slow {
   0%, 100% { opacity: 0.45; transform: scale(1); }
-  50% { opacity: 0.75; transform: scale(1.04); }
+  50% { opacity: 0.7; transform: scale(1.03); }
 }
 
 .animate-fade-up {
-  animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-fade-in {
-  animation: fade-in 0.5s ease-out both;
+  animation: fade-in 0.45s ease-out both;
 }
 
 .animate-marquee {
-  animation: marquee 36s linear infinite;
+  animation: marquee 38s linear infinite;
 }
 
 .animate-pulse-slow {
-  animation: pulse-slow 6s ease-in-out infinite;
+  animation: pulse-slow 7s ease-in-out infinite;
 }
 
-.animate-delay-100 { animation-delay: 0.08s; }
-.animate-delay-200 { animation-delay: 0.16s; }
-.animate-delay-300 { animation-delay: 0.24s; }
-.animate-delay-400 { animation-delay: 0.32s; }
+.animate-delay-100 { animation-delay: 0.06s; }
+.animate-delay-200 { animation-delay: 0.12s; }
+.animate-delay-300 { animation-delay: 0.18s; }
+.animate-delay-400 { animation-delay: 0.24s; }
 
 /* Scroll reveal (see components/Reveal.tsx) */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.65s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: translateY(12px);
+  transition:
+    opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
 }
 .reveal.is-visible {
   opacity: 1;
-  transform: none;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -225,5 +222,5 @@
   .animate-fade-in,
   .animate-marquee,
   .animate-pulse-slow { animation: none; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal { opacity: 1; transform: none; transition: none; will-change: auto; }
 }
